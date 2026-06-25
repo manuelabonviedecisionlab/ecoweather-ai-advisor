@@ -1,51 +1,52 @@
-# =============================================================================
-# EcoWeather AI Advisor — Smart Climate, Air Quality & Sustainability Assistant
-# Copyright (c) 2026 Manuela Bonvie
-# Licensed under the All rights reserved License. See LICENSE for details.
-# Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
-# =============================================================================
+# Guion de Vídeo Demostrativo (Máximo 3 Minutos)
 
-# 📹 Guion de Vídeo Demostrativo (Máximo 3 Minutos)
-
-Este documento sirve como guía estructurada para la grabación del vídeo de presentación y evaluación del proyecto.
+Este documento sirve como guía estructurada para la grabación del vídeo de presentación y evaluación del proyecto individual **EcoWeather AI Advisor**.
 
 ---
 
-## 🕒 Desglose de Tiempo y Guión de Voz
+## 🕒 Desglose de Tiempo y Guion de Voz
 
-### 🟢 1. Introducción y Conectividad (0:00 - 0:40)
-* **Visual**: El navegador web mostrando el dashboard en la pestaña inicial de Streamlit, con la barra lateral abierta mostrando el logotipo y el estado de la IA.
-* **Voz en off**:
-  > *"Hola, mi nombre es Manuela Bonvie y este es el EcoWeather AI Advisor, un asesor inteligente climático y de sostenibilidad desarrollado en Python y Streamlit para la evaluación de Fundamentos de IA.*
-  >
-  > *En la barra lateral izquierda, podemos seleccionar ciudades predefinidas como Madrid o Barcelona, o ingresar de forma dinámica cualquier municipio mediante la API de Geocodificación de Open-Meteo.*
-  >
-  > *Además, la aplicación comprueba automáticamente si disponemos de credenciales de Gemini configuradas en el entorno local. Si están ausentes, activa de forma transparente un motor de reglas determinista para garantizar que el evaluador siempre obtenga respuestas coherentes."*
+### 🟢 0:00–0:20 — Presentación
+*   **Visual**: Pantalla mostrando la aplicación cargada en Streamlit Cloud con el selector de ciudad visible y el título principal de la aplicación.
+*   **Voz en off**:
+    > "Hola, soy Manuela Bonvie y este es EcoWeather AI Advisor, una aplicación desarrollada como trabajo individual del módulo de Fundamentos de Inteligencia Artificial. La app combina datos reales de Open-Meteo API con un asistente IA para generar recomendaciones de clima, calidad del aire, radiación solar, sostenibilidad y salud."
 
-### 🔵 2. Dashboard de Clima y Potencial Solar (0:40 - 1:20)
-* **Visual**: Clic en la primera pestaña *"Clima y Radiación"*. Movimiento del cursor sobre las tarjetas de KPIs y las curvas de Plotly.
-* **Voz en off**:
-  > *"En nuestra primera sección, visualizamos los indicadores en tiempo real de temperatura, velocidad del viento, humedad y radiación solar directa.*
-  >
-  > *Debajo, encontramos dos gráficos interactivos desarrollados con Plotly. El primero muestra la variación térmica horaria proyectada para las próximas 72 horas, permitiendo explorar los valores con el cursor. El segundo grafica la radiación solar directa útil para cuantificar el potencial fotovoltaico en tiempo real."*
+### 🔵 0:20–0:50 — Demo de la app
+*   **Visual**: Mostrar la URL de Streamlit Cloud. Mover el ratón sobre el selector de ciudad y elegir una ciudad diferente (por ejemplo, Málaga o Madrid) y ver cómo carga los datos en la barra lateral.
+*   **Voz en off**:
+    > "Selecciono una ciudad, por ejemplo Málaga o Madrid. La aplicación consulta datos reales mediante la API de Open-Meteo y los transforma en indicadores claros para el usuario."
 
-### 🟡 3. Calidad del Aire y Salud Respiratoria (1:20 - 2:00)
-* **Visual**: Clic en la pestaña *"Calidad del Aire"*. Mostrar el cambio dinámico del banner según el nivel (Excelente/Bueno/Moderado/Deficiente).
-* **Voz en off**:
-  > *"Al pasar a la pestaña de Calidad del Aire, el sistema muestra concentraciones de partículas finas PM2.5 y dióxido de nitrógeno. El Índice de Calidad del Aire se calcula de acuerdo con las directrices oficiales de la Agencia Europea de Medio Ambiente.*
-  >
-  > *El Advisor genera dinámicamente un banner de recomendación médica y seguridad al aire libre adaptado al nivel de contaminación de hoy, acompañado de un gráfico interactivo temporal de contaminantes para prever picos de polución."*
+### 🟡 0:50–1:25 — Dashboard y gráficos
+*   **Visual**: Recorrer las pestañas de "Weather", "Air Quality" y "Solar Energy", mostrando los KPIs cualitativos y cuantitativos y los gráficos interactivos de Plotly.
+*   **Voz en off**:
+    > "El dashboard muestra indicadores clave como temperatura, viento, calidad del aire, PM2.5, NO2 y radiación solar. Estos datos permiten entender el contexto ambiental y energético de la ciudad seleccionada."
 
-### 🟣 4. Chatbot RAG e Integración con IA (2:00 - 2:45)
-* **Visual**: Clic en *"Asesor Inteligente (Chat)"*. Hacer clic en la sugerencia rápida *"¿Es hoy buen día para usar la energía solar?"* y ver la respuesta. Escribir una pregunta personalizada.
-* **Voz en off**:
-  > *"La joya del proyecto es el asistente conversacional. En lugar de permitir al LLM alucinar sobre el tiempo, inyectamos en el prompt del usuario un contexto estructurado en formato JSON con todas las métricas que acabamos de consultar.*
-  >
-  > *Si hago clic en una sugerencia de autoconsumo solar o de carga de coche eléctrico, el chatbot responde de inmediato en español con datos matemáticos exactos del pronóstico semanal, recomendando días y franjas específicas basadas en la física de los sensores de Open-Meteo."*
+### 🟣 1:25–2:10 — Asistente IA
+*   **Visual**: Ir a la sección "AI Advisor" (Chatbot). Escribir la pregunta: *"Is today a good day to use solar panels?"* y esperar la respuesta de la IA fundamentada en los datos. Si da tiempo, hacer otra pregunta: *"What precautions should a person with asthma take today?"*.
+*   **Voz en off**:
+    > "El asistente IA recibe los datos reales de la API como contexto y genera recomendaciones basadas en esos datos. Si no dispone de información suficiente, debe indicarlo claramente para evitar alucinaciones."
 
-### 🔴 5. Cierre y Metodología SDD (2:45 - 3:00)
-* **Visual**: Mostrar la estructura limpia de archivos del repositorio o la consola de tests unitarios aprobados.
-* **Voz en off**:
-  > *"El proyecto está estructurado con código modular bajo la metodología Spec-Driven Development, garantizando el aislamiento de API keys mediante variables de entorno y con una cobertura de pruebas automatizadas del 100%.*
-  >
-  > *Muchas gracias por su atención."*
+### 🟤 2:10–2:40 — Documentación SDD
+*   **Visual**: Cambiar a la pestaña del repositorio GitHub del proyecto y abrir brevemente los archivos obligatorios: `docs/SPECIFICATIONS.md`, `task.md`, `memory.md` y `walkthrough.md`.
+*   **Voz en off**:
+    > "El proyecto se ha desarrollado siguiendo la metodología Spec-Driven Development (SDD). El repositorio incluye especificaciones técnicas completas, un checklist de tareas interactivo, el diario de decisiones de arquitectura ADR y el walkthrough de entrega."
+
+### 🔴 2:40–3:00 — Seguridad y cierre
+*   **Visual**: Mostrar los archivos `.env.example` y `.gitignore` del proyecto para demostrar que no se versionan secretos.
+*   **Voz en off**:
+    > "Las claves privadas no se suben a GitHub. La API key de Gemini se gestiona de forma segura mediante variables de entorno en local y Streamlit Secrets en producción. Esta demo muestra el producto funcional, la integración de la API pública, el asistente IA y toda la documentación requerida."
+
+---
+
+## 📋 Checklist de Grabación
+
+Antes de pulsar el botón de grabación, asegúrate de comprobar cada uno de estos puntos:
+
+- [ ] **Streamlit Cloud**: Abrir la aplicación y comprobar que carga sin retrasos.
+- [ ] **Selector de ciudad**: Probar previamente el cambio de ciudad y confirmar que la API de Open-Meteo responde correctamente.
+- [ ] **Asistente IA**: Probar a realizar una consulta y verificar que responde correctamente (sea con Gemini o usando el fallback si no hay clave configurada).
+- [ ] **Estructura en GitHub**: Abrir la pestaña del repositorio en otra pestaña del navegador.
+- [ ] **Documentos listos**: Tener preparados para visualización rápida `SPECIFICATIONS.md`, `task.md`, `memory.md` y `walkthrough.md`.
+- [ ] **Sin claves expuestas**: Confirmar visualmente que en ningún archivo ni consola se expone ninguna API Key real de Gemini.
+- [ ] **Formato de vídeo**: Configurar la grabación de pantalla en formato horizontal (preferiblemente 1080p).
+- [ ] **Límite de tiempo**: Ajustar un cronómetro para asegurar una duración máxima de 3 minutos.
