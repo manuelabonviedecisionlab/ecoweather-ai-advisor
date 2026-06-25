@@ -92,23 +92,36 @@ The app must manage LLM API keys through environment variables and never expose 
 
 ## 7. Public API
 
-### API Provider
+The application consumes data from the public and open **Open-Meteo API** (which requires no API key for standard queries).
 
-Open-Meteo API
+### 7.1 Geocoding API
+- **Endpoint URL**: `https://geocoding-api.open-meteo.com/v1/search`
+- **Query Parameters**:
+  - `name` (string): Target city name.
+  - `count` (integer): Limiting factor set to `1` (best match).
+  - `language` (string): Set to `es` (Spanish names/regions).
 
-### Purpose
+### 7.2 Weather Forecast API
+- **Endpoint URL**: `https://api.open-meteo.com/v1/forecast`
+- **Query Parameters**:
+  - `latitude` / `longitude` (float): City coordinates.
+  - `current_weather` (boolean): Set to `true` to fetch instant temperature and wind.
+  - `hourly` (comma-separated): `temperature_2m,relative_humidity_2m,wind_speed_10m,direct_radiation`.
+  - `daily` (comma-separated): `temperature_2m_max,temperature_2m_min,shortwave_radiation_sum`.
+  - `timezone` (string): Set to `auto`.
 
-To retrieve weather forecast, air quality and solar radiation data.
+### 7.3 Air Quality API
+- **Endpoint URL**: `https://air-quality-api.open-meteo.com/v1/air-quality`
+- **Query Parameters**:
+  - `latitude` / `longitude` (float): City coordinates.
+  - `hourly` (comma-separated): `pm2_5,nitrogen_dioxide,european_aqi`.
+  - `timezone` (string): Set to `auto`.
 
-### Expected Data
-
-* Temperature
-* Wind speed
-* Relative humidity
-* Solar radiation
-* PM2.5
-* NO2
-* Forecast data
+### Expected Data Fields
+- Current Temperature (°C), Current Wind Speed (km/h) and Current Direct Radiation (W/m²).
+- Hourly relative humidity (%) and direct solar radiation curves.
+- Daily temperature extremes (max/min) and solar radiation sum (MJ/m²).
+- PM2.5 and Nitrogen Dioxide (NO₂) concentrations (µg/m³) and European AQI values.
 
 ## 8. LLM Provider
 
@@ -137,6 +150,48 @@ The AI assistant must follow this system instruction:
 5. The user asks a question in the chatbot.
 6. The app injects the API data into the LLM prompt.
 7. The AI assistant provides a recommendation based on the data.
+
+## 10.5. Use Cases
+
+### UC1 — Real-time Weather & Solar Potential Dashboard
+- **Actor**: General User / Household Owner
+- **Preconditions**: Selects a valid Spanish city or searches for one.
+- **Flow**:
+  1. User views dashboard KPIs for temperature, wind, humidity, and direct radiation.
+  2. User views interactive Plotly curves indicating temperature variations and direct solar radiation forecasts for the next 72 hours.
+- **Expected Outcome**: Instant visibility into the local environmental state.
+
+### UC2 — Air Quality & Respiratory Protection Alerts
+- **Actor**: Vulnerable User / Asthmatic Citizen
+- **Preconditions**: Visualizes the Air Quality tab.
+- **Flow**:
+  1. The application calculates the qualitative European AQI based on current PM2.5 and NO₂.
+  2. The dashboard updates and shows color-coded health warning banners with custom medical recommendations.
+- **Expected Outcome**: Health precautions tailored directly to local particulate pollution.
+
+### UC3 — Photovoltaic & Energy Self-Consumption Advisory
+- **Actor**: Eco-Conscious Citizen
+- **Preconditions**: Enters tab 3 and selects "☀️ ¿Es hoy buen día para usar la energía solar?".
+- **Flow**:
+  1. Chatbot receives direct radiation and daily radiation context.
+  2. Assistant answers in Spanish indicating if conditions are optimal and gives energy-saving advice.
+- **Expected Outcome**: Grounded photovoltaic planning.
+
+### UC4 — Electric Vehicle Smart Charging Schedule
+- **Actor**: Electric Vehicle Driver
+- **Preconditions**: Enters tab 3 and selects "⚡ ¿Cuándo me conviene cargar la batería de mi coche eléctrico?".
+- **Flow**:
+  1. Chatbot identifies the peak solar radiation day of the week.
+  2. Assistant recommends charging on that specific date between 11:00 and 15:00.
+- **Expected Outcome**: Optimization of EV battery charging using clean solar power.
+
+### UC5 — Weekly Sustainability Summary & Climatic Risks
+- **Actor**: Student / Sustainability Analyst
+- **Preconditions**: Selects the general summary prompt or submits custom queries.
+- **Flow**:
+  1. The app compiles temperature extremes, relative humidity peaks, wind gusts, and AQI indexes.
+  2. The LLM (or rules engine) delivers a structured weekly ecological audit in Spanish.
+- **Expected Outcome**: Summary of environmental alerts and weather risks.
 
 ## 11. Architecture
 

@@ -85,3 +85,32 @@ Se abrirá automáticamente una pestaña en tu navegador (típicamente en `http:
 * No hay credenciales harcodeadas en ningún archivo de código.
 * El archivo `.env` está expresamente ignorado mediante el `.gitignore` del proyecto.
 * Se proporciona una plantilla clara en `.env.example`.
+
+---
+
+## 🖼️ 4. Capturas Previstas y Multimedia
+Las capturas del funcionamiento de la interfaz y las métricas se almacenarán bajo:
+- `docs/screenshots/dashboard_climate.png` (Visualización del panel clima y Plotly)
+- `docs/screenshots/dashboard_aqi.png` (Visualización de la calidad del aire y alertas)
+- `docs/screenshots/chatbot_chat.png` (Panel del chat conversacional)
+
+---
+
+## 🔗 5. Enlaces del Proyecto
+* **GitHub Repository**: [ecoweather-ai-advisor](https://github.com/manuelabonviedecisionlab/ecoweather-ai-advisor)
+* **Live Demo**: [Streamlit Cloud](https://ecoweather-ai-advisor.streamlit.app/) *(Enlace planeado, despliegue en progreso)*
+* **Demo Video**: *Pendiente de grabación (máximo 3 minutos)*
+
+---
+
+## ⚠️ 6. Limitaciones del Sistema
+* **Ámbito de Información Cerrado**: El chatbot está estrictamente confinado al contexto JSON de la API en el prompt para evitar alucinaciones, por lo que no responderá a eventos climáticos globales o predicciones de largo plazo no reportadas por Open-Meteo.
+* **Dependencia de la API**: Si la API de Open-Meteo sufre cortes o bloqueos de red, el sistema degrada la funcionalidad mostrando datos simulados locales y un aviso en amarillo en la cabecera.
+
+---
+
+## 🔮 7. Mejoras Futuras
+* **Function Calling**: Integrar consultas automáticas en lenguaje natural delegando la geocodificación a funciones del modelo de Gemini.
+* **Reportes Exportables**: Descarga directa de resúmenes de sostenibilidad semanales en formato PDF.
+* **Soporte Geolocation**: Recuperación de la posición actual del usuario mediante HTML5 Geolocation API.
+
