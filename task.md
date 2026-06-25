@@ -22,40 +22,45 @@
 
 * [x] Define repository structure.
 * [x] Define documentation files.
-* [ ] Define UI layout.
-* [ ] Define API endpoints.
-* [ ] Define prompt structure.
-* [ ] Define error handling strategy.
+* [x] Define UI layout.
+* [x] Define API endpoints.
+* [x] Define prompt structure.
+* [x] Define error handling strategy.
 
 ## Phase 3 — Build
 
-* [ ] Create Streamlit app.
-* [ ] Create Open-Meteo API client.
-* [ ] Create weather dashboard.
-* [ ] Create air quality dashboard.
-* [ ] Create solar radiation dashboard.
-* [ ] Create Plotly charts.
-* [ ] Create Gemini LLM integration.
-* [ ] Create chatbot interface.
-* [ ] Inject API data into the LLM prompt.
+* [x] Create Streamlit app.
+* [x] Create Open-Meteo API client.
+* [x] Create weather dashboard.
+* [x] Create air quality dashboard.
+* [x] Create solar radiation dashboard.
+* [x] Create Plotly charts.
+* [x] Create Gemini LLM integration.
+* [x] Create chatbot interface.
+* [x] Inject API data into the LLM prompt.
 
 ## Phase 4 — Test
 
-* [ ] Test city selection.
-* [ ] Test Open-Meteo connection.
-* [ ] Test missing API data.
-* [ ] Test missing Gemini API key.
-* [ ] Test chatbot answers.
-* [ ] Test error messages.
-* [ ] Test app execution from README instructions.
+* [x] Test city selection.
+* [x] Test Open-Meteo connection.
+* [x] Test missing API data.
+* [x] Test missing Gemini API key.
+* [x] Test chatbot answers.
+* [x] Test error messages.
+* [x] Test app execution from README instructions.
 
 ## Phase 5 — Ship
 
-* [ ] Finalize README.md.
-* [ ] Finalize memory.md.
-* [ ] Finalize walkthrough.md.
+* [x] Finalize README.md.
+* [x] Finalize memory.md.
+* [x] Finalize walkthrough.md.
 * [ ] Add screenshots.
 * [ ] Record demo video.
-* [ ] Review GitHub repository.
-* [ ] Confirm no API keys are exposed.
+* [x] Review GitHub repository.
+* [x] Confirm no API keys are exposed.
 * [ ] Submit GitHub link and video.
+
+---
+
+## 📸 Snapshot de Contexto
+- **Próximo Paso**: El usuario debe grabar el vídeo demostrativo de la aplicación (máximo 3 minutos) y realizar el push final del subproyecto tras la confirmación de la entrega.
