@@ -11,54 +11,54 @@
 
 ## Phase 1 — Spec
 
-* [x] Choose project topic.
-* [x] Define product objective.
-* [x] Select public API.
-* [x] Select LLM provider.
-* [x] Define user flow.
-* [x] Create initial specifications.
+- [x] Choose project topic.
+- [x] Define product objective.
+- [x] Select public API.
+- [x] Select LLM provider.
+- [x] Define user flow.
+- [x] Create initial specifications.
 
 ## Phase 2 — Plan
 
-* [x] Define repository structure.
-* [x] Define documentation files.
-* [x] Define UI layout.
-* [x] Define API endpoints.
-* [x] Define prompt structure.
-* [x] Define error handling strategy.
+- [x] Define repository structure.
+- [x] Define documentation files.
+- [x] Define UI layout.
+- [x] Define API endpoints.
+- [x] Define prompt structure.
+- [x] Define error handling strategy.
 
 ## Phase 3 — Build
 
-* [x] Create Streamlit app.
-* [x] Create Open-Meteo API client.
-* [x] Create weather dashboard.
-* [x] Create air quality dashboard.
-* [x] Create solar radiation dashboard.
-* [x] Create Plotly charts.
-* [x] Create Gemini LLM integration.
-* [x] Create chatbot interface.
-* [x] Inject API data into the LLM prompt.
+- [x] Create Streamlit app.
+- [x] Create Open-Meteo API client.
+- [x] Create weather dashboard.
+- [x] Create air quality dashboard.
+- [x] Create solar radiation dashboard.
+- [x] Create Plotly charts.
+- [x] Create Gemini LLM integration.
+- [x] Create chatbot interface.
+- [x] Inject API data into the LLM prompt.
 
 ## Phase 4 — Test
 
-* [x] Test city selection.
-* [x] Test Open-Meteo connection.
-* [x] Test missing API data.
-* [x] Test missing Gemini API key.
-* [x] Test chatbot answers.
-* [x] Test error messages.
-* [x] Test app execution from README instructions.
+- [x] Test city selection.
+- [x] Test Open-Meteo connection.
+- [x] Test missing API data.
+- [x] Test missing Gemini API key.
+- [x] Test chatbot answers.
+- [x] Test error messages.
+- [x] Test app execution from README instructions.
 
 ## Phase 5 — Ship
 
-* [x] Finalize README.md.
-* [x] Finalize memory.md.
-* [x] Finalize walkthrough.md.
-* [ ] Add screenshots.
-* [ ] Record demo video.
-* [x] Review GitHub repository.
-* [x] Confirm no API keys are exposed.
-* [ ] Submit GitHub link and video.
+- [x] Finalize README.md.
+- [x] Finalize memory.md.
+- [x] Finalize walkthrough.md.
+- [ ] Add screenshots.
+- [ ] Record demo video.
+- [x] Review GitHub repository.
+- [x] Confirm no API keys are exposed.
+- [ ] Submit GitHub link and video.
 
 ---
 

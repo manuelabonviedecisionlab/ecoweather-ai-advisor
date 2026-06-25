@@ -15,21 +15,21 @@ Este documento detalla el estado del entregable final para el proyecto individua
 
 La aplicación **EcoWeather AI Advisor** está completamente implementada, es funcional y cumple con todos los requisitos del enunciado:
 
-1. **Dashboard Multitesta interactivo (`app.py`)**:
+1. **Dashboard Multitesta interactivo ([app.py](file:///c:/Users/manue/OneDrive/Documentos/Fundamentos%20de%20IA/projects/ecoweather-ai-advisor/app.py))**:
    - Pestaña de clima con KPIs en tiempo real (temperatura, viento, humedad, radiación) y gráficos Plotly del pronóstico a 72h.
    - Pestaña de calidad del aire con cálculo de nivel de ICA cualitativo según estándares de la EEA y recomendaciones de salud automatizadas.
    - Pestaña de chatbot integrado con sugerencias rápidas.
-2. **Cliente API de Open-Meteo (`src/api_client.py`)**:
+2. **Cliente API de Open-Meteo ([api_client.py](file:///c:/Users/manue/OneDrive/Documentos/Fundamentos%20de%20IA/projects/ecoweather-ai-advisor/src/api_client.py))**:
    - Geocodificación interactiva con base de datos de fallback local ante caídas de red o cuotas de peticiones.
    - Peticiones unificadas para el pronóstico y la calidad de aire.
-3. **Controlador de IA y Motor de Fallback (`src/llm_advisor.py`)**:
+3. **Controlador de IA y Motor de Fallback ([llm_advisor.py](file:///c:/Users/manue/OneDrive/Documentos/Fundamentos%20de%20IA/projects/ecoweather-ai-advisor/src/llm_advisor.py))**:
    - Conexión con Gemini API usando RAG para inyectar datos del clima actuales en tiempo real.
    - Motor de respuestas local basado en reglas heurísticas (en español y compatible con acentos) que responde instantáneamente si no se configura la clave API de Gemini.
-4. **Utilidades y Procesamiento (`src/utils.py`)**:
+4. **Utilidades y Procesamiento ([utils.py](file:///c:/Users/manue/OneDrive/Documentos/Fundamentos%20de%20IA/projects/ecoweather-ai-advisor/src/utils.py))**:
    - Limpieza y carga de DataFrames a partir de los JSON de la API.
    - Clasificación cualitativa de contaminación (Excelente a Muy Deficiente).
    - Generación de datos meteorológicos y contaminantes ficticios coherentes si las APIs externas están offline.
-5. **Pruebas Unitarias (`tests/test_app.py`)**:
+5. **Pruebas Unitarias ([test_app.py](file:///c:/Users/manue/OneDrive/Documentos/Fundamentos%20de%20IA/projects/ecoweather-ai-advisor/tests/test_app.py))**:
    - Validación del 100% de los algoritmos de cálculo, limpieza y aserciones del motor local.
 
 ---
