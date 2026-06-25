@@ -13,11 +13,15 @@ logger = logging.getLogger("EcoWeatherAPIClient")
 
 # Local backup coordinates database to prevent crashes during rate-limiting or network downtime
 FALLBACK_CITIES: Dict[str, Dict[str, Any]] = {
+    "malaga": {"latitude": 36.7213, "longitude": -4.4214, "name": "Málaga", "country": "España"},
     "madrid": {"latitude": 40.4165, "longitude": -3.7038, "name": "Madrid", "country": "España"},
     "barcelona": {"latitude": 41.3888, "longitude": 2.159, "name": "Barcelona", "country": "España"},
     "valencia": {"latitude": 39.4698, "longitude": -0.3774, "name": "Valencia", "country": "España"},
     "sevilla": {"latitude": 37.3828, "longitude": -5.9732, "name": "Sevilla", "country": "España"},
-    "bilbao": {"latitude": 43.2627, "longitude": -2.9253, "name": "Bilbao", "country": "España"}
+    "bilbao": {"latitude": 43.2627, "longitude": -2.9253, "name": "Bilbao", "country": "España"},
+    "marbella": {"latitude": 36.5099, "longitude": -4.8864, "name": "Marbella", "country": "España"},
+    "london": {"latitude": 51.5074, "longitude": -0.1278, "name": "London", "country": "United Kingdom"},
+    "berlin": {"latitude": 52.5200, "longitude": 13.4050, "name": "Berlin", "country": "Germany"}
 }
 
 def get_coordinates(city_name: str) -> Dict[str, Any]:

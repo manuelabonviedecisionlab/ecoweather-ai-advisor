@@ -58,7 +58,7 @@ st.sidebar.markdown("---")
 
 # FR1: City Selection
 st.sidebar.subheader("📍 Selección de Ciudad")
-predefined_cities = ["Madrid", "Barcelona", "Valencia", "Sevilla", "Bilbao"]
+predefined_cities = ["Málaga", "Madrid", "Barcelona", "Valencia", "Sevilla", "Bilbao", "Marbella", "London", "Berlin"]
 city_select = st.sidebar.selectbox("Elige una ciudad principal:", predefined_cities)
 
 city_search = st.sidebar.text_input("🔍 O busca otra ciudad:", placeholder="Ej. Zaragoza, Vigo...")
