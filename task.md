@@ -1,29 +1,61 @@
-# Tareas: EcoWeather AI Advisor (Primera Fase)
+# =============================================================================
+# EcoWeather AI Advisor — Smart Climate, Air Quality & Sustainability Assistant
+# Copyright (c) 2026 Manuela Bonvie
+# Licensed under the All rights reserved License. See LICENSE for details.
+# Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
+# =============================================================================
 
-## ⏳ Pendiente (Backlog)
-- `[ ]` Conectar cliente API real con Open-Meteo (`src/api_client.py`).
-- `[ ]` Diseñar y pintar gráficos interactivos en Plotly (`src/charts.py`).
-- `[ ]` Integrar llamadas seguras al SDK de Gemini (`src/llm_advisor.py`).
-- `[ ]` Desarrollar el motor heurístico local de fallback en caso de falta de API Key.
-- `[ ]` Acoplar dashboard dinámico en Streamlit (`app.py`) con visualizaciones por tipo de análisis.
-- `[ ]` Realizar pruebas unitarias de llamadas HTTP y simulaciones.
-- `[ ]` Grabar vídeo demostrativo final de 3 minutos.
+# task.md
 
-## 🏗 En Curso
-- `[ ]` Ninguna.
+# EcoWeather AI Advisor — Development Checklist
 
-## ✅ Completadas
-- `[x]` Definir caso de uso y requisitos de la evaluación.
-- `[x]` Crear especificaciones técnicas y arquitectura de software (`docs/SPECIFICATIONS.md`).
-- `[x]` Definir fuentes de datos y endpoints de Open-Meteo (`docs/data-sources.md`).
-- `[x]` Diseñar prompts de sistema e inyección de contexto (`docs/prompt-design.md`).
-- `[x]` Crear la estructura limpia de directorios (`src/`, `docs/`, `assets/`).
-- `[x]` Crear archivo `requirements.txt` con las dependencias base.
-- `[x]` Crear archivo `.env.example` y asegurar el aislamiento en `.gitignore`.
-- `[x]` Implementar `app.py` mínimo funcional y esqueletos de código en `src/`.
-- `[x]` Escribir `README.md` inicial completo con instrucciones de instalación y uso.
+## Phase 1 — Spec
 
----
+* [x] Choose project topic.
+* [x] Define product objective.
+* [x] Select public API.
+* [x] Select LLM provider.
+* [x] Define user flow.
+* [x] Create initial specifications.
 
-## 📸 Snapshot de Contexto
-- **Próximo Paso**: Conectar el cliente `api_client.py` con la API pública de Open-Meteo para geocodificación de ciudades y consulta de variables.
+## Phase 2 — Plan
+
+* [x] Define repository structure.
+* [x] Define documentation files.
+* [ ] Define UI layout.
+* [ ] Define API endpoints.
+* [ ] Define prompt structure.
+* [ ] Define error handling strategy.
+
+## Phase 3 — Build
+
+* [ ] Create Streamlit app.
+* [ ] Create Open-Meteo API client.
+* [ ] Create weather dashboard.
+* [ ] Create air quality dashboard.
+* [ ] Create solar radiation dashboard.
+* [ ] Create Plotly charts.
+* [ ] Create Gemini LLM integration.
+* [ ] Create chatbot interface.
+* [ ] Inject API data into the LLM prompt.
+
+## Phase 4 — Test
+
+* [ ] Test city selection.
+* [ ] Test Open-Meteo connection.
+* [ ] Test missing API data.
+* [ ] Test missing Gemini API key.
+* [ ] Test chatbot answers.
+* [ ] Test error messages.
+* [ ] Test app execution from README instructions.
+
+## Phase 5 — Ship
+
+* [ ] Finalize README.md.
+* [ ] Finalize memory.md.
+* [ ] Finalize walkthrough.md.
+* [ ] Add screenshots.
+* [ ] Record demo video.
+* [ ] Review GitHub repository.
+* [ ] Confirm no API keys are exposed.
+* [ ] Submit GitHub link and video.
