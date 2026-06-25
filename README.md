@@ -2,42 +2,42 @@
 
 ## Description
 
-EcoWeather AI Advisor is a Streamlit application that combines real-time weather, air quality and solar radiation data from Open-Meteo with an AI assistant that provides sustainability, energy and health recommendations based on real API data.
+**EcoWeather AI Advisor** is a Streamlit-based application designed to combine live weather, solar radiation, and air quality metrics from the public Open-Meteo API with the reasoning capabilities of Gemini LLM. The AI acts as a sustainability, health, and energy assistant, advising users strictly based on live local metrics.
+
+This project is built following the **Spec-Driven Development (SDD)** methodology as part of the academic evaluation for the "Fundamentos de Inteligencia Artificial" module.
 
 ---
 
-## Features
+## Features (Planned & Baseline)
 
-* **Weather Dashboard**: Real-time KPIs for temperature, wind speed, and humidity, along with dynamic hourly trends.
-* **Air Quality Dashboard**: Live updates on PM2.5 and NO2 concentrations with classification categories.
-* **Solar Radiation Analysis**: Detailed monitoring of solar energy potential for photovoltaic panel usage.
-* **AI Chatbot**: Intelligent chatbot powered by Google Gemini that answers questions strictly based on live metrics.
-* **Sustainability Recommendations**: Local recommendations for energy storage, EV charging, and health precautions.
-* **API Error Handling**: Clean, user-friendly fallback mechanisms if Open-Meteo endpoints are rate-limited or offline.
-* **Environment Variable Security**: Isolated keys and strict git-ignore rules for credentials safety.
+* **Weather Dashboard**: Real-time widgets displaying current and weekly temperature extremes, relative humidity, and wind speeds.
+* **Air Quality Index**: Tracking of PM2.5 and NO2 concentrations with alert classifications.
+* **Solar Potential Monitor**: Visualization of direct solar radiation and solar daily accumulation metrics.
+* **AI Sustainability Chatbot**: LLM assistant that offers health and energy recommendations strictly constrained to API weather context.
+* **API Offline Fallbacks**: Safe fallback static coordinate databases for Madrid, Barcelona, Valencia, Seville, and Bilbao, alongside offline rule-based advisor logic.
+* **Environment Security**: Strict decoupling of API credentials from the repository control history.
 
 ---
 
 ## Technologies
 
-* **Python**
-* **Streamlit**
-* **Open-Meteo API** (Geocoding, Forecast & Air Quality)
-* **Gemini API** (`gemini-1.5-flash` model)
-* **Plotly** (Interactive data charts)
-* **Pandas** (Data cleaning & structuring)
-* **Requests** (HTTP client)
+* **Python** (version 3.9+)
+* **Streamlit** (UI and layout engine)
+* **Open-Meteo API** (Public Geocoding, Forecast & Air Quality APIs)
+* **Gemini API** (google-generativeai model adapter)
+* **Plotly & Pandas** (Data cleaning and interactive figures)
+* **Requests & python-dotenv** (API calls and environment configuration)
 
 ---
 
 ## Installation
 
-1. Navigate to the project folder:
+1. Navigate to the project root directory:
    ```bash
    cd projects/ecoweather-ai-advisor/
    ```
 
-2. Create a virtual environment:
+2. Create a local Python virtual environment:
    ```bash
    python -m venv venv
    ```
@@ -59,7 +59,7 @@ EcoWeather AI Advisor is a Streamlit application that combines real-time weather
 
 ---
 
-## Environment Variables
+## Environment Configuration
 
 Create a `.env` file in the root of the subproject directory:
 
@@ -71,7 +71,7 @@ GEMINI_API_KEY=your_api_key_here
 
 ## Run
 
-To execute the Streamlit dashboard and chatbot locally, run:
+To execute the Streamlit dashboard server locally, run:
 
 ```bash
 streamlit run app.py
@@ -81,7 +81,7 @@ streamlit run app.py
 
 ## Security
 
-API keys must not be uploaded to GitHub. The `.env` file is excluded from git tracking through the `.gitignore` settings.
+API keys and billing credentials must never be uploaded to GitHub. The `.env` file is excluded from Git tracking through configuration in `.gitignore`.
 
 ---
 

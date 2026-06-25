@@ -5,38 +5,37 @@
 # Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 # =============================================================================
 
-# 🧠 Diario de Decisiones: EcoWeather AI Advisor
+# 🧠 Diario de Decisiones (Memory): EcoWeather AI Advisor
 
-Este diario registra las decisiones de diseño técnico, la justificación de la arquitectura adoptada, las lecciones aprendidas y el historial de incidencias resueltas durante el desarrollo de la aplicación **EcoWeather AI Advisor**.
-
----
-
-## 🏗️ 1. Decisiones de Arquitectura
-
-### 1.1 Elección de Streamlit como Framework
-- **Decisión**: Utilizar **Streamlit** en lugar de construir un frontend completo en React/Vite con un backend independiente en Express/FastAPI para esta evaluación individual.
-- **Justificación**: Streamlit permite crear interfaces de datos dinámicas con muy pocas líneas de código Python puro, facilitando la creación rápida de visualizaciones e interacciones complejas. Además, al tratarse de un entorno académico con requerimientos de despliegue y demo rápidos, la integración de gráficos de Plotly y la gestión del estado del chat se realizan de forma nativa e integrada.
-
-### 1.2 Integración directa de Open-Meteo API
-- **Decisión**: Usar la API pública gratuita **Open-Meteo** para consultar datos meteorológicos, radiación solar y calidad del aire.
-- **Justificación**: A diferencia de otras APIs (como OpenWeatherMap o WeatherAPI), Open-Meteo no requiere el registro de claves de API ni autenticación previa para consultas de pronósticos estándar. Esto elimina barreras de despliegue para los evaluadores académicos y reduce el riesgo de filtración de claves. Soporta geocodificación y proporciona índices ambientales detallados en formato JSON estructurado.
-
-### 1.3 Uso de Google Gemini (gemini-1.5-flash) como LLM
-- **Decisión**: Integrar el SDK oficial de **google-generativeai** utilizando el modelo `gemini-1.5-flash` a través de variables de entorno.
-- **Justificación**: El modelo `gemini-1.5-flash` es rápido, altamente competente en tareas de razonamiento con contexto cerrado (RAG simplificado) y gratuito/de muy bajo coste bajo los límites de la API de Gemini. Cumple perfectamente el rol de EcoWeather AI Advisor interpretando datos meteorológicos inyectados directamente en formato JSON.
-
-### 1.4 Aislamiento de Variables de Entorno con python-dotenv
-- **Decisión**: Almacenar la variable `GEMINI_API_KEY` en un archivo `.env` local e ignorarlo de forma estricta mediante `.gitignore`, proporcionando un archivo `.env.example` de plantilla.
-- **Justificación**: Garantiza el cumplimiento de las normas de seguridad de software al prevenir la filtración de secretos a repositorios públicos de GitHub, manteniendo flexibilidad para configurar la clave en diferentes entornos locales o plataformas de nube.
+Este diario registra el historial de decisiones técnicas adoptadas en la concepción y diseño arquitectónico del proyecto, asegurando la persistencia de contexto.
 
 ---
 
-## ⚠️ 2. Problemas Detectados y Soluciones Aplicadas
+## 🏗️ 1. Registro de Decisiones Técnicas
 
-### 2.1 Ausencia de GEMINI_API_KEY en el Entorno del Evaluador
-- **Problema**: El evaluador podría ejecutar la aplicación sin configurar la variable `GEMINI_API_KEY`, provocando una excepción fatal que impediría la ejecución del dashboard.
-- **Solución**: Diseñar un controlador de IA flexible (`llm_advisor.py`) que comprueba la validez de la clave API al inicio. Si no está configurada, se renderiza una advertencia visual destacada en Streamlit y el chatbot cambia de forma transparente a un motor de reglas local. Este motor procesa las preguntas estructuradas del usuario basándose en los datos climáticos actuales de la API de Open-Meteo, evitando la caída de la aplicación.
+### 1.1 Elección de Streamlit como Framework (Fase 1)
+- **Decisión**: Utilizar **Streamlit** como la tecnología central del frontend y de la interfaz de usuario.
+- **Justificación**: Permite un desarrollo rápido en Python, integrando componentes visuales (gráficos de Plotly, tarjetas de KPI y chats conversacionales) de forma nativa sin requerir un servidor web desacoplado en Node.js/React. Es idóneo para proyectos de evaluación rápida y demostración académica.
 
-### 2.2 Geocodificación Lenta o Fallida de Ciudades
-- **Problema**: Si la API de geocodificación de Open-Meteo sufre de latencia alta o está caída, la aplicación no podrá obtener las coordenadas y los gráficos de Streamlit fallarán.
-- **Solución**: Programar una base de datos local de fallbacks para las ciudades disponibles en el selector (Madrid, Barcelona, Valencia, Sevilla, Bilbao). Si la petición HTTP a la API de geocodificación falla, el sistema recupera inmediatamente las coordenadas por defecto guardadas en local, garantizando la carga del dashboard sin interrupciones.
+### 1.2 Integración directa de Open-Meteo API (Fase 1)
+- **Decisión**: Utilizar la API abierta de **Open-Meteo** para la descarga de variables meteorológicas, de radiación solar y calidad del aire.
+- **Justificación**: Al no requerir claves de API ni registro para la cuota estándar, facilita al evaluador el arranque inmediato del software sin configuraciones de terceros complejas, aumentando la portabilidad.
+
+### 1.3 Aislamiento de Credenciales de Gemini API (Fase 1)
+- **Decisión**: La integración con Gemini requiere el uso de la variable `GEMINI_API_KEY` extraída de un archivo `.env` local, el cual está estrictamente excluido en el control de versiones `.gitignore`.
+- **Justificación**: Garantiza la seguridad de las claves de la IA y evita el bloqueo o filtrado accidental de recursos de facturación a repositorios públicos de GitHub.
+
+### 1.4 Arquitectura Modular en Tres Capas (Fase 1)
+- **Decisión**: Separar el código en `src/api_client.py` (datos de red), `src/charts.py` (diseño de Plotly), `src/llm_advisor.py` (Gemini e inteligencia) y `src/utils.py` (formateo y cálculos lógicos).
+- **Justificación**: Mantiene el principio de única responsabilidad de diseño y permite probar las funciones de geocodificación y fallbacks de forma aislada sin levantar la interfaz gráfica.
+
+---
+
+## ⚠️ 2. Mitigación de Riesgos Planificada
+
+1.  **Ausencia de Clave de API de Gemini**:
+    *   *Riesgo*: Que la aplicación se rompa al iniciarse si el profesor no configura la clave de API.
+    *   *Solución*: Implementar un motor de fallbacks heurístico en `llm_advisor.py` que responda localmente a base de reglas si no hay clave de API configurada.
+2.  **Límites de Peticiones y Caídas de Open-Meteo**:
+    *   *Riesgo*: Latencia o inactividad de los servidores de Open-Meteo.
+    *   *Solución*: Añadir una caché de Streamlit y un diccionario local de coordenadas de ciudades principales (Madrid, Barcelona, Valencia, Sevilla, Bilbao).
