@@ -5,37 +5,55 @@
 # Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 # =============================================================================
 
-# 🧠 Diario de Decisiones (Memory): EcoWeather AI Advisor
+# memory.md
 
-Este diario registra el historial de decisiones técnicas adoptadas en la concepción y diseño arquitectónico del proyecto, asegurando la persistencia de contexto.
+# EcoWeather AI Advisor — Architecture Decision Record
 
----
+## ADR-001 — Project Topic
 
-## 🏗️ 1. Registro de Decisiones Técnicas
+**Decision:** Use the EcoWeather & Air Quality Advisor case.
+**Reason:** It is the recommended option in the assignment and provides clear social and business value through climate, air quality and sustainability recommendations.
+**Status:** Accepted.
 
-### 1.1 Elección de Streamlit como Framework (Fase 1)
-- **Decisión**: Utilizar **Streamlit** como la tecnología central del frontend y de la interfaz de usuario.
-- **Justificación**: Permite un desarrollo rápido en Python, integrando componentes visuales (gráficos de Plotly, tarjetas de KPI y chats conversacionales) de forma nativa sin requerir un servidor web desacoplado en Node.js/React. Es idóneo para proyectos de evaluación rápida y demostración académica.
+## ADR-002 — Public API
 
-### 1.2 Integración directa de Open-Meteo API (Fase 1)
-- **Decisión**: Utilizar la API abierta de **Open-Meteo** para la descarga de variables meteorológicas, de radiación solar y calidad del aire.
-- **Justificación**: Al no requerir claves de API ni registro para la cuota estándar, facilita al evaluador el arranque inmediato del software sin configuraciones de terceros complejas, aumentando la portabilidad.
+**Decision:** Use Open-Meteo API.
+**Reason:** It is public, free for basic use and does not require an API key for the core weather data. It provides weather, air quality and solar radiation data.
+**Status:** Accepted.
 
-### 1.3 Aislamiento de Credenciales de Gemini API (Fase 1)
-- **Decisión**: La integración con Gemini requiere el uso de la variable `GEMINI_API_KEY` extraída de un archivo `.env` local, el cual está estrictamente excluido en el control de versiones `.gitignore`.
-- **Justificación**: Garantiza la seguridad de las claves de la IA y evita el bloqueo o filtrado accidental de recursos de facturación a repositorios públicos de GitHub.
+## ADR-003 — Interface Framework
 
-### 1.4 Arquitectura Modular en Tres Capas (Fase 1)
-- **Decisión**: Separar el código en `src/api_client.py` (datos de red), `src/charts.py` (diseño de Plotly), `src/llm_advisor.py` (Gemini e inteligencia) y `src/utils.py` (formateo y cálculos lógicos).
-- **Justificación**: Mantiene el principio de única responsabilidad de diseño y permite probar las funciones de geocodificación y fallbacks de forma aislada sin levantar la interfaz gráfica.
+**Decision:** Use Streamlit.
+**Reason:** Streamlit enables rapid prototyping of dashboards and chat interfaces with Python, which is appropriate for a business-oriented profile and allows focus on product logic, prompt design and validation.
+**Status:** Accepted.
 
----
+## ADR-004 — LLM Provider
 
-## ⚠️ 2. Mitigación de Riesgos Planificada
+**Decision:** Use Gemini API as the LLM provider.
+**Reason:** Gemini can be integrated through an API key and used to generate contextual recommendations based on structured API data.
+**Status:** Accepted.
 
-1.  **Ausencia de Clave de API de Gemini**:
-    *   *Riesgo*: Que la aplicación se rompa al iniciarse si el profesor no configura la clave de API.
-    *   *Solución*: Implementar un motor de fallbacks heurístico en `llm_advisor.py` que responda localmente a base de reglas si no hay clave de API configurada.
-2.  **Límites de Peticiones y Caídas de Open-Meteo**:
-    *   *Riesgo*: Latencia o inactividad de los servidores de Open-Meteo.
-    *   *Solución*: Añadir una caché de Streamlit y un diccionario local de coordenadas de ciudades principales (Madrid, Barcelona, Valencia, Sevilla, Bilbao).
+## ADR-005 — Security
+
+**Decision:** Store API keys in a local `.env` file and provide `.env.example` without real keys.
+**Reason:** The assignment penalizes exposed API keys in GitHub. Environment variables reduce the risk of accidental exposure.
+**Status:** Accepted.
+
+## ADR-006 — Prompt Grounding
+
+**Decision:** The chatbot must answer only using the Open-Meteo data injected into the prompt.
+**Reason:** This reduces hallucinations and aligns with the assignment requirement that the LLM must respond based on real API data.
+**Status:** Accepted.
+
+## Current Blockers
+
+* Gemini API key must be configured locally.
+* Exact Open-Meteo endpoints must be tested.
+* City geocoding must be validated.
+
+## Next Decisions
+
+* Decide default city.
+* Decide chart layout.
+* Decide final demo questions.
+* Decide whether to include downloadable report.
