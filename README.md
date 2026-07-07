@@ -1,166 +1,150 @@
-# EcoWeather AI Advisor
+# EcoWeather AI Advisor – MBonvie DecisionLab
 
-### Smart Climate, Air Quality & Sustainability Assistant
+### Asistente Inteligente de Clima, Calidad del Aire y Sostenibilidad
 
----
-
-## 🌍 Description
-
-**EcoWeather AI Advisor** is a Streamlit-based intelligent dashboard that combines real-time weather forecast, air quality metrics, and solar radiation data from the Open-Meteo public API with the generative AI capabilities of the Gemini API (using the `gemini-1.5-flash` model).
-
-The application provides real-time climate insights, solar potential indicators, air quality risk assessments, and personalized sustainability recommendations through a grounded AI chatbot interface.
-
-This project is built following the **Spec-Driven Development (SDD)** methodology as part of the academic evaluation for the *Fundamentos de Inteligencia Artificial* module.
+Este proyecto ha sido desarrollado como entrega académica final para la asignatura **Fundamentos de Inteligencia Artificial**. La aplicación implementa un prototipo funcional basado en datos en tiempo real siguiendo la metodología **Spec-Driven Development (SDD)**.
 
 ---
 
-## ✨ Features
+## 🎥 Vídeo demo
+Demo funcional en video del proyecto EcoWeather AI Advisor (máximo 3 minutos):  
+👉 **[Ver vídeo demo en OneDrive](https://1drv.ms/v/c/89b36a635f70ce28/IQDnmSq-pl4URIah9H7EyuXmAabU_LzV4VUFzNAMn-krk5Y?e=84nlB5)**
 
-- **📍 Dynamic Geocoding**: Selector for preset cities (Málaga, Madrid, Barcelona, Valencia, Sevilla, Bilbao, Marbella, London, Berlin) and a live search input resolving coordinates dynamically via Open-Meteo Geocoding API.
-- **⛅ Climate Dashboard**: Real-time widgets showing temperature, humidity, wind speed, and maximum/minimum forecast curves.
-- **🍃 Air Quality Monitoring**: Qualititative air quality levels (EEA standard) based on PM2.5 and NO2 indices, paired with safety warnings.
-- **☀️ Solar Energy Potential**: Real-time direct radiation charts and daily accumulation curves to optimize photovoltaic energy use and EV charging.
-- **🤖 Grounded AI Advisor**: A Gemini-powered conversational assistant locked strictly to Open-Meteo context to avoid hallucinations.
-- **🔒 Graceful Fallback**: Under network failure or if no `GEMINI_API_KEY` is provided, the application runs on a local heuristic rules engine with offline data caches.
-
----
-
-## 🛠️ Tech Stack
-
-- **Python** (version 3.9+)
-- **Streamlit** (User Interface)
-- **Open-Meteo API** (Geocoding, Forecast, and Air Quality)
-- **Gemini API** (`google-generativeai` SDK)
-- **Plotly & Pandas** (Data processing and visualization)
-- **Requests & python-dotenv** (API connection & configuration)
+## 🚀 App desplegada
+Acceso directo al prototipo activo en producción:  
+👉 **[Ver app desplegada en Streamlit Cloud](https://ecoweather-ai-advisor-9pe4y8cudhlsegrvwctxvz.streamlit.app)**
 
 ---
 
-## 📂 Project Structure
+## 🎯 Objetivo del proyecto
+El objetivo de **EcoWeather AI Advisor** es proporcionar un asesor conversacional y un panel analítico interactivo que traduzca datos climatológicos y ambientales complejos en tiempo real en recomendaciones de sostenibilidad y salud personalizadas, permitiendo a los usuarios optimizar sus hábitos cotidianos de manera autónoma y basada en datos.
 
+## ⚠️ Problema que resuelve
+La dificultad para interpretar datos ambientales crudos de meteorología, radiación y calidad del aire. Los ciudadanos carecen de una herramienta unificada que les indique cómo optimizar el uso de energía solar, cuándo realizar cargas eficientes de vehículos eléctricos o cómo proteger su salud ante picos de contaminación (PM2.5, PM10, NO2) o índices de radiación UV extremos. EcoWeather unifica estos flujos de datos en un "semáforo operativo" y un asesor de lenguaje natural.
+
+---
+
+## 📊 Fuentes de datos utilizadas
+El sistema consume datos públicos reales e instantáneos de las siguientes APIs de **Open-Meteo**:
+- **Geocoding API**: Resolución dinámica de coordenadas geográficas (latitud, longitud y elevación) a partir de nombres de ciudades en texto libre.
+- **Weather Forecast API**: Predicciones meteorológicas horarias y semanales de temperatura, humedad relativa, nubosidad y velocidad del viento.
+- **Air Quality API**: Monitorización de material particulado (PM2.5, PM10) y dióxido de nitrógeno (NO2), catalogando la calidad del aire según los rangos del estándar de la **Agencia Europea de Medio Ambiente (EEA)**.
+- **Solar Radiation API**: Telemetría de radiación directa instantánea y acumulados solares de onda corta para modelado fotovoltaico.
+
+---
+
+## 🧠 Uso de Inteligencia Artificial
+- **Modelo Generativo**: Utiliza el modelo `gemini-1.5-flash` mediante la SDK oficial de Google Generative AI (`google-generativeai`).
+- **Grounded Prompting**: Para evitar la alucinación (un problema común en modelos LLM cuando se les pregunta sobre datos en tiempo real), la API de Gemini es alimentada estrictamente con los JSON de telemetría de Open-Meteo correspondientes a la consulta actual. El sistema instruye al modelo a responder única y exclusivamente en base a ese contexto.
+- **Motor de Reglas Heurístico (Fallback)**: Si no se proporciona una `GEMINI_API_KEY` o si hay un fallo de red con Google, el sistema cambia automáticamente de forma transparente a un motor de reglas local offline desarrollado en Python, asegurando que el usuario siga recibiendo asesoramiento contextual.
+
+---
+
+## 🛠️ Tecnologías utilizadas
+- **Lenguaje**: Python 3.9+
+- **Dashboard e Interfaz**: Streamlit
+- **Visualización**: Plotly (Gráficos interactivos de temperatura y curvas de radiación)
+- **Procesamiento de Datos**: Pandas (Manipulación de series temporales y estructuras tubulares)
+- **Comunicaciones**: Requests (Peticiones HTTP REST a Open-Meteo)
+- **Configuración**: python-dotenv (Gestión segura de variables de entorno)
+
+---
+
+## 📂 Estructura del Proyecto
 ```text
 ecoweather-ai-advisor/
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── .env.example
+├── app.py                  # Archivo principal de la aplicación Streamlit
+├── requirements.txt        # Dependencias del proyecto
+├── README.md               # Documentación principal de la entrega
+├── .gitignore              # Archivos excluidos de Git (credenciales y venv)
+├── .env.example            # Ejemplo de configuración de variables de entorno
 │
-├── docs/
-│   ├── SPECIFICATIONS.md
-│   ├── data-sources.md
-│   ├── prompt-design.md
-│   ├── testing-report.md
-│   ├── demo-video-script.md
-│   └── screenshots/
+├── src/                    # Código fuente del módulo de lógica
+│   ├── api_client.py       # Cliente de conexión con Open-Meteo (Clima y Aire)
+│   ├── charts.py           # Generación de gráficos Plotly
+│   ├── llm_advisor.py      # Integración con Gemini API y Motor de Reglas local
+│   └── utils.py            # Limpieza de datos y funciones de soporte
 │
-├── task.md
-├── memory.md
-├── walkthrough.md
-│
-├── src/
-│   ├── api_client.py
-│   ├── charts.py
-│   ├── llm_advisor.py
-│   └── utils.py
+├── docs/                   # Documentación académica del proyecto
+│   ├── project-specification.md  # Especificaciones funcionales
+│   ├── data-sources.md           # Detalle de APIs consumidas
+│   ├── testing-report.md         # Informe de validación y casos de prueba
+│   └── demo-video-script.md      # Guion y estructura del video demo
 │
 └── assets/
-    └── logo.png
+    └── logo.png            # Identidad gráfica corporativa
 ```
 
 ---
 
-## 🚀 Installation & Local Execution
+## ⚙️ Cómo ejecutar el proyecto en local
 
-### 1. Pre-requisites
-Make sure you have **Python 3.9+** installed on your system.
+### 1. Prerrequisitos
+Asegúrate de tener instalado **Python 3.9** o superior en tu sistema.
 
-### 2. Clone the subproject folder
-Navigate to the root of the project:
+### 2. Clonar e ingresar al directorio
 ```bash
-cd projects/ecoweather-ai-advisor
+git clone https://github.com/manuelabonviedecisionlab/ecoweather-ai-advisor.git
+cd ecoweather-ai-advisor
 ```
 
-### 3. Set up virtual environment
-* **Windows (PowerShell)**:
+### 3. Configurar entorno virtual
+- **Windows (PowerShell)**:
   ```powershell
   python -m venv venv
   .\venv\Scripts\activate
   ```
-* **macOS / Linux**:
+- **macOS / Linux**:
   ```bash
   python3 -m venv venv
   source venv/bin/activate
   ```
 
-### 4. Install dependencies
+### 4. Instalar librerías
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Environment Variables Setup
-Create a `.env` file in the root of the subproject directory:
+### 5. Configurar Clave de API
+Crea un archivo `.env` en la raíz de esta carpeta:
 ```text
-GEMINI_API_KEY=your_api_key_here
+GEMINI_API_KEY=tu_clave_api_de_gemini
 ```
-*(If the key is left empty, the application runs automatically using the Offline Rule-Based Engine).*
+*(Si no configuras la clave, la app utilizará automáticamente el motor heurístico local sin interrumpir la experiencia).*
 
-### 6. Run the Application
-Start the Streamlit development server:
+### 6. Iniciar la aplicación
 ```bash
 streamlit run app.py
 ```
 
 ---
 
-## ☁️ Deployment on Streamlit Cloud
+## ☁️ Cómo desplegarlo en Streamlit Cloud
 
-To host this project on Streamlit Cloud:
-1. Push the subproject repository to GitHub:
-   - **Repository**: `manuelabonviedecisionlab/ecoweather-ai-advisor`
+1. Sube tu código a un repositorio público en GitHub.
+2. Inicia sesión en **[Streamlit Share](https://share.streamlit.io/)** con tu cuenta de GitHub.
+3. Haz clic en **"New app"** y selecciona:
+   - **Repository**: `tu-usuario-github/ecoweather-ai-advisor`
    - **Branch**: `main`
    - **Main file path**: `app.py`
-2. Connect the repository to your Streamlit Cloud account.
-3. Add your `GEMINI_API_KEY` under the app settings in **Advanced Settings -> Secrets**:
-   ```toml
-   GEMINI_API_KEY = "your_real_gemini_key_here"
-   ```
+4. Despliega la configuración de variables de entorno:
+   - En la esquina inferior derecha, ve a **Advanced Settings -> Secrets**.
+   - Añade tu clave en formato TOML:
+     ```toml
+     GEMINI_API_KEY = "tu_clave_real_de_gemini"
+     ```
+5. Haz clic en **"Deploy!"**.
 
 ---
 
-## 📐 SDD Methodology & Quality Standards
-
-This project has been developed under **Spec-Driven Development** guidelines. All technical decisions, system prompts, data sources, and checklists are registered inside:
-- `docs/SPECIFICATIONS.md`
-- `task.md`
-- `memory.md`
-- `walkthrough.md`
+## 🔒 Seguridad de Credenciales
+Este repositorio sigue buenas prácticas de seguridad:
+- El archivo `.gitignore` excluye cualquier archivo `.env`, `.env.local` y los secretos de Streamlit `.streamlit/secrets.toml`.
+- La clave `GEMINI_API_KEY` se lee dinámicamente mediante variables de entorno y no se expone en el código fuente.
 
 ---
 
-## 🔒 Security
-
-- Credentials and environment secrets are never versioned in Git.
-- The `.gitignore` file excludes `.env`, `.env.local`, `.env.production` and `.streamlit/secrets.toml`.
-- API keys are not hardcoded in the codebase and are handled through environment injection.
-
----
-
-## 🎥 Demo Video
-
-*(Link to the 3-minute evaluation video demonstration will go here)*
-
----
-
-## 🔗 Portfolio
-
-Visit the official portfolio project presentation:
-👉 [MBonvie DecisionLab - EcoWeather AI Advisor](https://www.mbonviedecisionlab.es/projects/ecoweather-ai-advisor)
-
----
-
-## ✍️ Author
-
+## 👥 Autor
 **Manuela Bonvie**  
-*Founder & Director, MBonvie DecisionLab*  
-Fundamentos de Inteligencia Artificial
+*MBonvie DecisionLab*  
+Entrega académica final — Fundamentos de Inteligencia Artificial

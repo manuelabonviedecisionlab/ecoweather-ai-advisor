@@ -1,70 +1,61 @@
-# =============================================================================
-# EcoWeather AI Advisor — Smart Climate, Air Quality & Sustainability Assistant
-# Copyright (c) 2026 Manuela Bonvie
-# Licensed under the All rights reserved License. See LICENSE for details.
-# Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
-# =============================================================================
+# Informe de Pruebas y Validación: EcoWeather AI Advisor
 
-# 🧪 Testing & Validation Report
-
-This document details the test strategy, execution, and validation results for the **EcoWeather AI Advisor** application.
+Este documento describe la estrategia de pruebas, los casos ejecutados y los resultados de validación del proyecto **EcoWeather AI Advisor** para la entrega final.
 
 ---
 
-## 1. Test Strategy Overview
+## 1. Estrategia de Pruebas
+Para garantizar que la aplicación cumple con todos los requisitos funcionales y de seguridad bajo la metodología **Spec-Driven Development (SDD)**, se implementó un plan de pruebas en dos niveles:
 
-To ensure the application meets both functional and non-functional requirements under the **Spec-Driven Development (SDD)** lifecycle, we implemented a dual-layered testing approach:
-
-1. **Automated Unit Tests**: Standardized validations in Python to verify coordinate extraction, data formatting, AQI calculation bounds, and local fallback rules logic.
-2. **Manual Integration Verification**: Interactive UI tests using Streamlit controls to check city searches, chart rendering, connection losses, and chatbot response behavior.
+1. **Pruebas Unitarias Automatizadas**: Validaciones en Python que verifican de forma matemática el procesamiento de datos, cálculos cualitativos de calidad de aire (EEA) e integridad del motor de reglas local.
+2. **Pruebas de Integración Manuales**: Navegación directa en la interfaz de Streamlit para validar búsquedas de ciudades, renderizado de gráficos de Plotly, simulación de caídas de red y respuestas del chatbot conversacional.
 
 ---
 
-## 2. Automated Unit Tests
+## 2. Pruebas Unitarias Automatizadas
+Las pruebas se ubican en el archivo `tests/test_app.py`.
 
-Automated unit tests are located in [tests/test_app.py](file:///c:/Users/manue/OneDrive/Documentos/Fundamentos%20de%20IA/projects/ecoweather-ai-advisor/tests/test_app.py).
-
-### Executing Unit Tests
-To run unit tests inside the local virtual environment:
+### Ejecución de Pruebas
+Para correr el conjunto de pruebas unitarias dentro del entorno virtual:
 ```bash
-.\venv\Scripts\python.exe -m unittest tests/test_app.py
+python -m unittest tests/test_app.py
 ```
 
-### Test Case Descriptions
-* **`test_calculate_aqi_level`**: Asserts that air quality ratings ("Excelente", "Bueno", "Moderado", "Deficiente", "Muy Deficiente") align with European Environment Agency boundaries for PM2.5 and NO₂.
-* **`test_clean_weather_data_handles_empty`**: Verifies that empty/malformed API responses are handled safely and do not cause key errors or application crashes.
-* **`test_clean_weather_data_with_values`**: Verifies that a valid API structure is parsed correctly into clean pandas DataFrames.
-* **`test_geocoding_fallback`**: Verifies that invalid city searches fall back to Madrid, and partial name inputs (e.g., "barcel") correctly resolve to predefined coords.
-* **`test_local_rules_engine`**: Validates the offline rules-based assistant's responses for the 4 critical categories: solar potential, health risks, electric vehicle battery charging, and sustainability summaries.
+### Casos de Prueba Verificados
+- **`test_calculate_aqi_level`**: Valida que los niveles cualitativos de calidad del aire ("Excelente", "Bueno", "Moderado", "Deficiente", "Muy Deficiente") se asignen correctamente según las concentraciones de PM2.5 y NO₂ dictaminadas por la Agencia Europea de Medio Ambiente.
+- **`test_clean_weather_data_handles_empty`**: Asegura que las respuestas vacías o corruptas del servidor API no generen excepciones críticas ni bloqueen la app.
+- **`test_clean_weather_data_with_values`**: Comprueba que la estructura cruda JSON se transforme correctamente en DataFrames estructurados de Pandas.
+- **`test_geocoding_fallback`**: Valida que las búsquedas de ciudades inexistentes o vacías recurran de forma segura a coordenadas por defecto (Madrid).
+- **`test_local_rules_engine`**: Valida la coherencia de las respuestas en español emitidas por el motor heurístico local (sin conexión a internet).
 
 ---
 
-## 3. Manual Integration & Fallback Verification
+## 3. Pruebas de Integración Manuales
 
-### 3.1 City Search & Dynamic Geocoding
-* **Procedure**: Select "Madrid" from predefined cities, then write "Valencia" in the text input box, and finally type an invalid string "Atlantis".
-* **Observation**: Madrid and Valencia loaded coords and charts instantly. "Atlantis" logged a geocoding API error and safely fell back to Madrid coordinates without freezing the application interface.
+### 3.1 Búsqueda Dinámica de Ciudades
+- **Acción**: Seleccionar una ciudad de la lista predefinida ("Málaga"), luego realizar una búsqueda textual de una ciudad española no listada ("Granada") y finalmente ingresar un texto inválido ("Atlantis").
+- **Resultado**: Málaga y Granada cargaron coordenadas y datos meteorológicos en tiempo real al instante. "Atlantis" lanzó una advertencia amistosa en el dashboard y recurrió de forma segura a Madrid, impidiendo que la pantalla se quedara en blanco o se congelara.
 
-### 3.2 Offline API Fallback (Downtime Simulation)
-* **Procedure**: Intercept network connections or query invalid coordinates to trigger connection errors inside `app.py`.
-* **Observation**: Streamlit display detected the request exception, raised a warning banner (*"⚠️ Error de conexión con Open-Meteo. Usando datos de clima locales simulados."*), and loaded mock diurnal datasets. The graphs and chatbot remained fully functional.
+### 3.2 Simulación de Caída de Servidor (Downtime)
+- **Acción**: Interrumpir temporalmente la conexión de red durante la llamada de API en el código.
+- **Resultado**: La aplicación Streamlit detectó la excepción, mostró un banner informativo (*"⚠️ Error de conexión con Open-Meteo. Usando datos de clima locales simulados."*) y cargó un conjunto de datos estáticos limpios en memoria, manteniendo operativos los gráficos de Plotly y el chatbot.
 
-### 3.3 Chatbot Safety & API Key Exclusion Check
-* **Procedure**: Execute without `GEMINI_API_KEY` defined.
-* **Observation**: The sidebar displayed `🟡 Motor de Reglas Local (Offline)`. Asking questions like *"¿Es buen día para usar la energía solar?"* or *"Tengo asma, ¿puedo salir?"* returned instant, grammatically coherent advice matching the live dashboard statistics.
-* **Procedure**: Configure `.env` with a valid `GEMINI_API_KEY` and restart the dashboard.
-* **Observation**: The sidebar status turned into `🟢 Gemini Conectado`. The chatbot answered queries using the `gemini-1.5-flash` model, strictly matching the injected real-time JSON weather contexts.
+### 3.3 Aislamiento de Claves de API y Motor Fallback
+- **Acción**: Iniciar la app sin la variable `GEMINI_API_KEY` en el archivo `.env`.
+- **Resultado**: El panel lateral de Streamlit mostró el estado `🟡 Motor de Reglas Local (Offline)`. Al preguntar sobre paneles solares, el chatbot respondió de inmediato en español basándose en las reglas heurísticas estáticas del archivo `llm_advisor.py`.
+- **Acción**: Configurar una clave real en `.env` y reiniciar la app.
+- **Resultado**: El estado del panel lateral cambió a `🟢 Gemini Conectado`. El chatbot respondió a las preguntas con lenguaje natural dinámico fundamentado directamente en los datos del clima de la ciudad.
 
 ---
 
-## 4. Test Matrix & Results Summary
+## 4. Matriz de Resultados de Pruebas
 
-| Test ID | Requirement | Description | Inputs | Expected Output | Result |
+| ID de Prueba | Requisito Relacionado | Descripción | Entrada | Resultado Esperado | Estado |
 |---|---|---|---|---|---|
-| **T-001** | FR1 — City Selection | Test geocoding & manual search | "Madrid", "Barcelona", "Zaragoza" | Coords mapped; stats loaded | **PASSED** |
-| **T-002** | FR2-FR4 — Data Fetch | Fetch forecast, radiation, air quality | Lat/Lon inputs | API JSON returned or mock loaded | **PASSED** |
-| **T-003** | FR5 — Dashboard | Render interactive metrics & Plotly charts | Pandas DataFrames | Curves shown, hover actions active | **PASSED** |
-| **T-004** | FR6 — AI Chatbot | Test conversational replies | User query | Context-grounded response in Spanish | **PASSED** |
-| **T-005** | FR7 — Context Injection | Test RAG data inclusion | Context data | LLM parses current weather JSON | **PASSED** |
-| **T-006** | FR8 — Error Handling | Simulation of network failures | Offline state | Warning banners, mock diurnal data | **PASSED** |
-| **T-007** | FR9 — Security | Confirm `.env` key isolation | No hardcoded keys | `.env` git-ignored, runs successfully | **PASSED** |
+| **T-001** | RF1 — Búsqueda de Ciudad | Validar resolución de coordenadas | "Málaga", "Zaragoza" | Coordenadas e información de país mostradas | **PASADO** |
+| **T-002** | RF2-RF4 — API Data | Petición de forecast y calidad de aire | Peticiones HTTP a API | JSON estructurado válido o mock en fallback | **PASADO** |
+| **T-003** | RF5 — Dashboard | Renderizado de gráficos de Plotly | DataFrame de Pandas | Curvas temporales de Plotly interactivos | **PASADO** |
+| **T-004** | RF6 — Chatbot AI | Responder preguntas basadas en datos | Consultas del usuario | Respuesta conversacional coherente en español | **PASADO** |
+| **T-005** | RF7 — Inyección de RAG | Grounding de telemetría Open-Meteo | JSON de Open-Meteo | LLM responde estrictamente sobre el contexto | **PASADO** |
+| **T-006** | RF8 — Fallback offline | Manejo de caídas de red o falta de clave | Apagar red / Sin clave | Banner de aviso y carga de motor local | **PASADO** |
+| **T-007** | RF9 — Seguridad | Excluir claves de control de versiones | Archivo `.env` | La clave no se sube a GitHub; leída desde config | **PASADO** |

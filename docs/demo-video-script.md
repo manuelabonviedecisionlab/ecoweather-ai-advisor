@@ -1,6 +1,9 @@
-# Guion de Vídeo Demostrativo (Máximo 3 Minutos)
+# Guion y Enlace del Vídeo Demostrativo (Máximo 3 Minutos)
 
-Este documento sirve como guía estructurada para la grabación del vídeo de presentación y evaluación del proyecto individual **EcoWeather AI Advisor**.
+Este documento contiene el enlace oficial al vídeo de evaluación y la guía estructurada para la presentación del proyecto individual **EcoWeather AI Advisor**.
+
+### 🔗 Enlace al Vídeo de la Demo
+🎥 **[Ver vídeo demostrativo en OneDrive](https://1drv.ms/v/c/89b36a635f70ce28/IQDnmSq-pl4URIah9H7EyuXmAabU_LzV4VUFzNAMn-krk5Y?e=84nlB5)**
 
 ---
 
